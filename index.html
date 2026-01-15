@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Of Biz - Planet Of COB</title>
+    <link rel="shortcut icon" href="./assets/main_logo-removebg.png" type="image/x-icon" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+    <!-- Single-file embedded CSS (per requirement) -->
+    <style>
+        /* ===========================
+       Pixel-perfect clone styles
+       =========================== */
+        :root {
+            --cob-orange: #ff6c00;
+            --cob-orange-2: #ff8a2a;
+            --cob-orange-soft: #ffb669;
+            --cob-ink: #1f1f1f;
+            --cob-muted: #6b6f76;
+            --cob-card: #ffffff;
+            --cob-panel: #d9d9d9;
+            --cob-border: rgba(255, 108, 0, 0.55);
+            --cob-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+            --cob-shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.08);
+            --cob-radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: #fff;
+            color: var(--cob-ink);
+        }
+
+        /* Outer frame like the reference */
+        .cob-frame {
+            border: 2px solid var(--cob-border);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: var(--cob-shadow);
+            margin: 14px auto 18px;
+            max-width: 1280px;
+        }
+
+        .cob-inner {
+            padding: 12px 14px 16px;
+        }
+
+        /* Header (top card) */
+        .cob-header {
+            border: 2px solid var(--cob-border);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: var(--cob-shadow-soft);
+            padding: 10px 12px;
+        }
+
+        .cob-icon-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        .cob-icon-circle i {
+            color: var(--cob-orange);
+            font-size: 18px;
+        }
+
+        .cob-icon-img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .cob-avatar {
+            border: 2px solid var(--cob-orange);
+        }
+
+        .cob-logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .cob-earn {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #2c2c2c;
+            margin: 2px 0 2px;
+        }
+
+        .cob-subline {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #3c3c3c;
+            margin: 0;
+        }
+
+        /* Row of titles + icons */
+        .cob-toprow {
+            padding: 14px 0 10px;
+        }
+
+        .cob-toprow-title {
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #2b2b2b;
+            white-space: nowrap;
+        }
+
+        .cob-toprow-title i {
+            color: var(--cob-orange);
+            margin-right: 8px;
+        }
+
+        .cob-top-icons {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Cards */
+        .cob-card {
+            background: var(--cob-card);
+            border-radius: var(--cob-radius-lg);
+            box-shadow: var(--cob-shadow-soft);
+        }
+
+        /* Sidebar */
+        .cob-sidebar {
+            padding: 14px 14px 12px;
+            border-radius: var(--cob-radius-lg);
+            box-shadow: var(--cob-shadow-soft);
+            background: #fff;
+        }
+
+        .cob-profile {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #f6f6f6;
+            border-radius: 14px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .cob-profile .name {
+            font-weight: 600;
+            font-size: 14px;
+            margin: 0;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        .cob-sidebar h5.section {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #333;
+            margin: 10px 0 8px;
+            text-transform: uppercase;
+        }
+
+        .cob-menu {
+            display: grid;
+            gap: 8px;
+        }
+
+        .cob-menu a,
+        .cob-menu button {
+            text-decoration: none;
+            width: 100%;
+            border: 0;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+            color: #2b2b2b;
+            font-weight: 700;
+            font-size: 13px;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .cob-menu a:hover,
+        .cob-menu button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .cob-menu .brand {
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .cob-menu .brand sup {
+            font-weight: 900;
+            color: var(--cob-orange);
+        }
+
+        .cob-menu .left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cob-menu .left i {
+            color: var(--cob-orange);
+        }
+
+        /* Main center panel */
+        .cob-main {
+            border: 3px solid var(--cob-border);
+            border-radius: 18px;
+            padding: 16px 18px 18px;
+            background: #fff;
+        }
+
+        .cob-welcome {
+            text-align: center;
+            margin-top: 2px;
+            margin-bottom: 10px;
+        }
+
+        .cob-welcome .title {
+            font-weight: 800;
+            letter-spacing: 5px;
+            font-size: 22px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .cob-welcome .title span {
+            display: block;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+
+        .cob-search {
+            position: relative;
+            margin: 10px auto 14px;
+            max-width: 520px;
+        }
+
+        .cob-search input {
+            width: 100%;
+            border-radius: 999px;
+            padding: 12px 44px 12px 44px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            background: #fff;
+            font-size: 13px;
+        }
+
+        .cob-search .bi-search {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6;
+            font-size: 16px;
+        }
+
+        /* Banner */
+        .cob-banner {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.10);
+            background: #f3f3f3;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .cob-banner .content {
+            padding: 18px 18px 16px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .cob-banner h4 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0 0 10px;
+            color: #2c2c2c;
+        }
+
+        .cob-cta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cob {
+            background: var(--cob-orange);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 800;
+            font-size: 12px;
+            box-shadow: 0 8px 14px rgba(255, 108, 0, 0.25);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-cob:hover {
+            background: #ff7a1a;
+            color: #fff;
+        }
+
+        .cob-banner img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        /* Gray panels */
+        .cob-panel {
+            background: var(--cob-panel);
+            border-radius: 16px;
+            padding: 18px 16px 16px;
+            margin-top: 16px;
+        }
+
+        .cob-section-title {
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #7a7a7a;
+            margin: 0 0 12px;
+        }
+
+        .cob-services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .cob-mini-card {
+            background: #efefef;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 10px 16px rgba(0, 0, 0, 0.10);
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .cob-mini-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .cob-mini-card img {
+            width: 100%;
+            /* height: 92px; */
+            object-fit: cover;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .cob-mini-card .label {
+            margin-top: 10px;
+            font-weight: 800;
+            font-size: 12px;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        .cob-mini-card .meta {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #333;
+            font-size: 12px;
+        }
+
+        .cob-mini-card .meta .q {
+            color: #5a5a5a;
+            font-weight: 700;
+        }
+
+        .cob-mini-card .meta .count {
+            font-weight: 900;
+            color: #3a3a3a;
+        }
+
+        /* Shop strip */
+        .cob-shop-strip {
+            background: var(--cob-panel);
+            border-radius: 16px;
+            padding: 16px 16px 18px;
+            margin-top: 16px;
+        }
+
+        .cob-shop-rail {
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 14px 18px 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .cob-shop-item {
+            text-align: center;
+        }
+
+        .cob-shop-item img {
+            width: 100%;
+            /* height: 120px; */
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 12px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .cob-shop-item .cap {
+            margin-top: 10px;
+            font-weight: 900;
+            font-size: 12px;
+            color: #ff7a1a;
+            letter-spacing: 0.3px;
+        }
+
+        /* Right sidebar */
+        .cob-right {
+            display: grid;
+            gap: 12px;
+        }
+
+        .cob-sidecard {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--cob-shadow-soft);
+            padding: 14px;
+        }
+
+        .cob-sidecard h6 {
+            text-align: center;
+            font-weight: 900;
+            color: #7d7d7d;
+            margin: 0 0 10px;
+        }
+
+        .cob-sidecard .img {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .cob-sidecard img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cob-sidecard .txt {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #2b2b2b;
+        }
+
+        .cob-sidecard a {
+            display: block;
+            text-align: center;
+            margin-top: 6px;
+            font-weight: 800;
+            font-size: 12px;
+            color: #2f74ff;
+            text-decoration: none;
+        }
+
+        /* Marketplace blocks */
+        .cob-block {
+            /* margin-top: 16px; */
+            border: 3px solid var(--cob-border);
+            border-radius: 18px;
+            padding: 14px 14px 18px;
+            margin: 10px 40px 10px 40px;
+        }
+
+        .cob-block-title {
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ff7a1a;
+            margin: 0 0 12px;
+            text-transform: uppercase;
+        }
+
+        .cob-market-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .cob-nft {
+            background: #e9e9e9;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.10);
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .cob-nft:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .cob-nft .thumb {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .cob-nft .thumb img {
+            width: 100%;
+            /* height: 120px; */
+            object-fit: cover;
+            display: block;
+        }
+
+        .cob-countdown {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .cob-countdown .cell {
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 8px;
+            text-align: center;
+            padding: 6px 0 4px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.10);
+        }
+
+        .cob-countdown .cell b {
+            display: block;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1;
+            color: #2b2b2b;
+        }
+
+        .cob-countdown .cell small {
+            font-size: 9px;
+            color: #666;
+            letter-spacing: 0.3px;
+        }
+
+        .cob-nft .name {
+            margin: 10px 2px 8px;
+            font-weight: 800;
+            font-size: 12px;
+            color: #2b2b2b;
+        }
+
+        .cob-nft .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .cob-nft .price {
+            font-weight: 900;
+            color: #2b2b2b;
+        }
+
+        .cob-nft .like {
+            font-weight: 900;
+            color: #2b2b2b;
+        }
+
+        /* View all button */
+        .cob-viewall {
+            margin: 18px 0 8px;
+            text-align: center;
+        }
+
+        .cob-viewall .btn {
+            background: var(--cob-orange);
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 30px;
+            font-weight: 900;
+            box-shadow: 0 10px 18px rgba(255, 108, 0, 0.22);
+        }
+
+        /* Footer */
+        .cob-footer {
+            margin: 10px;
+            padding: 22px 18px 10px;
+            background: #f7f7f7;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 108, 0, 0.35);
+        }
+
+        .cob-footer .ft-title {
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #2b2b2b;
+        }
+
+        .cob-footer .ft-muted {
+            color: #5f646b;
+            font-size: 12px;
+        }
+
+        .cob-footer a {
+            color: #5f646b;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .cob-footer a:hover {
+            color: #2b2b2b;
+        }
+
+        .cob-hr-vert {
+            width: 1px;
+            background: rgba(0, 0, 0, 0.10);
+            height: 220px;
+            margin: 0 auto;
+        }
+
+        .cob-pay img {
+            width: 32px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        /* Messenger */
+        .cob-messenger-wrap {
+            background: #fff;
+            border: 1px solid rgba(255, 108, 0, 0.35);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .cob-chat {
+            border: 1px solid rgba(255, 108, 0, 0.35);
+            border-radius: 10px;
+            padding: 10px;
+            background: #fff;
+        }
+
+        .cob-bubble {
+            max-width: 82%;
+            border-radius: 10px;
+            padding: 6px 10px;
+            margin: 6px 0;
+            font-size: 12px;
+        }
+
+        .cob-bubble.user {
+            background: var(--cob-orange-soft);
+            margin-left: auto;
+            font-weight: 800;
+        }
+
+        .cob-bubble.reply {
+            background: #f0f0ff;
+            font-weight: 700;
+        }
+
+        .cob-send .btn {
+            background: #800080;
+            color: #fff;
+            font-weight: 900;
+            border: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1199.98px) {
+            .cob-banner .content {
+                grid-template-columns: 1fr;
+            }
+
+            .cob-banner img {
+                height: 150px;
+            }
+
+            .cob-market-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .cob-services {
+                grid-template-columns: 1fr;
+            }
+
+            .cob-shop-rail {
+                grid-template-columns: 1fr;
+            }
+
+            .cob-toprow-title {
+                white-space: normal;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .cob-inner {
+                padding: 10px;
+            }
+
+            .cob-welcome .title {
+                font-size: 18px;
+                letter-spacing: 3px;
+            }
+        }
+
+
+.cob-icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 40px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+.cob-icon-circle:hover {
+    background-color: none;
+     transform: scale(1.15);  
+    box-shadow: none;
+}
+
+/* Normal images */
+.icon-homework {
+    background-image: url("./assets/Home work icon 2-01.png");
+}
+.icon-ei {
+    background-image: url("./assets/E & I icon 2-01.png");
+}
+.icon-jobs {
+    background-image: url("./assets/Jobs & Hiring icon 2-01.png");
+}
+.icon-membership {
+    background-image: url("./assets/Membership icon 2-01.png");
+}
+.icon-marketplace {
+    background-image: url("./assets/Marketplace icon 2-01.png");
+}
+
+/* Hover images */
+.icon-homework:hover {
+    background-image: url("./assets/E & I icon-01.png");
+}
+.icon-ei:hover {
+    background-image: url("./assets/E & I icon-01.png");
+}
+.icon-jobs:hover {
+    background-image: url("./assets/Jobs & Hiring icon-01.png");
+}
+.icon-membership:hover {
+    background-image: url("./assets/Membership icon-01.png");
+}
+.icon-marketplace:hover {
+    background-image: url("./assets/Marketplace icon-01.png");
+}
+
+    </style>
+</head>
+
+<body>
+    <!-- <div class="cob-frame">
+    <div class="cob-inner"> -->
+    <!-- =========================
+           TOP HEADER (as reference)
+           ========================= -->
+    <header class="cob-header" style="margin-top: 15px; margin-bottom: 5px; margin-right: 15px; margin-left: 15px;">
+        <div class="container-fluid">
+            <div class="row align-items-center g-2">
+                <!-- Left icon -->
+                <div class="col-2 d-flex align-items-center">
+                    <div class="cob-icon-circle" aria-label="Theme">
+                        <i class="bi bi-moon-fill"></i>
+                    </div>
+                </div>
+
+                <!-- Center logo + tagline -->
+                <div class="col-8 text-center">
+                    <img src="./assets/png-01 (1).png" alt="CALL OF BIZ" class="cob-logo" />
+                    <div class="cob-earn">EARN-SAVE-OPPORTUNITIES</div>
+                    <p class="cob-subline">THE NEXT-GEN AI-HI OMNI METAVERSE MARKETPLACE FOR PEOPLE &amp; BUSINESSES</p>
+                </div>
+
+                <!-- Right icons -->
+                <div class="col-2 d-flex justify-content-end gap-2">
+                    <div class="cob-icon-circle" aria-label="Messages">
+                        <img src="./assets/Msg icon-01.png" class="cob-icon-img" alt="Messages" />
+                    </div>
+                    <div class="cob-icon-circle" aria-label="Notifications">
+                        <img src="./assets/Notofication icon 2-01.jpg" class="cob-icon-img" alt="Notifications" />
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            aria-label="Profile menu">
+                            <div class="cob-icon-circle cob-avatar">
+                                <img src="./assets/avatar-small-02.png" class="cob-icon-img" alt="Avatar" />
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <h6 class="dropdown-header">Umer Farooq</h6>
+                            </li>
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider" />
+                            </li>
+                            <li><a class="dropdown-item" href="#">Sign out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================
+           NAV ICON STRIP (row 2)
+           ========================= -->
+    <section class="cob-toprow">
+        <div class="container-fluid">
+            <div class="row align-items-center text-center g-2">
+                <div class="col-lg-3 col-12 d-flex justify-content-center justify-content-lg-start">
+                    <div class="cob-toprow-title"><i class="bi bi-people-fill" style="font-size: x-large;"></i> <h5>BECOME A PARTNER</h5></div>
+                </div>
+                <div class="col-lg-6 col-12">
+                    <div class="cob-top-icons">
+                        <div class="cob-icon-circle icon-homework"></div>
+                        <div class="cob-icon-circle icon-ei"></div>
+                        <div class="cob-icon-circle icon-jobs"></div>
+                        <div class="cob-icon-circle icon-membership"></div>
+                        <div class="cob-icon-circle icon-marketplace"></div>
+                    </div>
+
+                    <!-- <div class="cob-top-icons">
+                        <div class="cob-icon-circle">
+                            <img src="./assets/Home work icon 2-01.png" class="cob-icon-img" alt="Homework" />
+                        </div>
+                        <div class="cob-icon-circle">
+                            <img src="./assets/E & I icon 2-01.png" class="cob-icon-img" alt="E & I" />
+                        </div>
+                        <div class="cob-icon-circle">
+                            <img src="./assets/Jobs & Hiring icon 2-01.png" class="cob-icon-img" alt="Jobs & Hiring" />
+                        </div>
+                        <div class="cob-icon-circle">
+                            <img src="./assets/Membership icon 2-01.png" class="cob-icon-img" alt="Membership" />
+                        </div>
+                        <div class="cob-icon-circle">
+                            <img src="./assets/Marketplace icon 2-01.png" class="cob-icon-img" alt="Marketplace" />
+                        </div>
+                    </div> -->
+                </div>
+                <div class="col-lg-3 col-12 d-flex justify-content-center justify-content-lg-end">
+                    <div class="cob-toprow-title"><i class="bi bi-people-fill" style="font-size: x-large;"></i><h5>BECOME A PARTNER</h5></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+           MAIN 3-COLUMN LAYOUT
+           ========================= -->
+    <div class="container-fluid">
+        <div class="row g-3">
+            <!-- Left Sidebar -->
+            <aside class="col-lg-3 col-xl-2">
+                <div class="cob-sidebar">
+                    <div class="cob-profile">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="./assets/avatar-small-02.png" alt="User" width="34" height="34"
+                                style="border-radius: 50%; box-shadow: 0 6px 12px rgba(0,0,0,0.12);" />
+                            <p class="name">Umer<br />Farooq</p>
+                        </div>
+                        <i class="bi bi-cart3" style="color:#333; font-size:18px;"></i>
+                    </div>
+
+                    <h5 class="section">Our Services</h5>
+                    <nav class="cob-menu" aria-label="Sidebar navigation">
+                        <a href="#" aria-label="COB Membership">
+                            <span class="left"><i class="bi bi-person-badge"></i><span><span
+                                        class="brand">COB<sup>°</sup></span>
+                                    Membership</span></span>
+                        </a>
+
+                        <button type="button" class="collapsed" data-bs-toggle="collapse" data-bs-target="#cobServices"
+                            aria-expanded="false" aria-controls="cobServices">
+                            <span class="left"><i class="bi bi-briefcase"></i><span><span
+                                        class="brand">COB<sup>°</sup></span>
+                                    Services</span></span>
+                            <i class="bi bi-chevron-down" style="color:#333;"></i>
+                        </button>
+                        <div class="collapse" id="cobServices">
+                            <div class="mt-2 d-grid gap-2">
+                                <a href="#" style="box-shadow:none; background:#f6f6f6;">
+                                    <span class="left"><i class="bi bi-building"></i>Business Setup &amp; PRO</span>
+                                </a>
+                                <a href="#" style="box-shadow:none; background:#f6f6f6;">
+                                    <span class="left"><i class="bi bi-airplane"></i>Travel, Tours &amp; Visa</span>
+                                </a>
+                                <a href="#" style="box-shadow:none; background:#f6f6f6;">
+                                    <span class="left"><i class="bi bi-laptop"></i>IT Solutions</span>
+                                </a>
+                                <a href="#" style="box-shadow:none; background:#f6f6f6;">
+                                    <span class="left"><i class="bi bi-globe2"></i>Digital Planet</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="#"><span class="left"><i class="bi bi-bag"></i><span><span
+                                        class="brand">COB<sup>°</sup></span>
+                                    Shop</span></span></a>
+                        <a href="#"><span class="left"><i class="bi bi-stars"></i><span><span
+                                        class="brand">COB<sup>°</sup></span> Marketplace</span></span></a>
+                        <a href="#"><span class="left"><i class="bi bi-house-door"></i><span><span
+                                        class="brand">COB<sup>°</sup></span> Homework</span></span></a>
+                        <a href="#"><span class="left"><i class="bi bi-briefcase-fill"></i><span><span
+                                        class="brand">COB<sup>°</sup></span> Jobs &amp; Hiring</span></span></a>
+                        <a href="#"><span class="left"><i class="bi bi-graph-up"></i><span><span
+                                        class="brand">COB<sup>°</sup></span>
+                                    E &amp; I</span></span></a>
+                        <a href="#"><span class="left"><i class="bi bi-trophy"></i><span><span
+                                        class="brand">COB<sup>°</sup></span>
+                                    Rewards</span></span></a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Center Main -->
+            <main class="col-lg-6 col-xl-8">
+                <section class="cob-main">
+                    <!-- Welcome heading -->
+                    <div class="cob-welcome">
+                        <h2 class="title">WELCOME TO<br /><span>PLANET OF COB</span></h2>
+                    </div>
+
+                    <!-- Search bar -->
+                    <div class="cob-search">
+                        <i class="bi bi-search"></i>
+                        <input type="search" placeholder="Search COB°" aria-label="Search COB" />
+                    </div>
+
+                    <!-- Banner with CTA -->
+                    <div class="cob-banner">
+                        <div class="content">
+                            <div>
+                                <h4>Discover, create and sell your own NFT</h4>
+                                <div class="cob-cta">
+                                    <a href="#" class="btn-cob">Explore now</a>
+                                    <a href="#" class="btn-cob">Create first NFT</a>
+                                </div>
+                            </div>
+                            <div>
+                                <!-- Using an existing project asset for the right-side banner visual -->
+                                <!-- <img src="./assets/Planet icon-01.png" alt="Banner" /> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COB Services -->
+                    <div class="cob-panel">
+                        <div class="cob-section-title">COB° Services</div>
+                        <div class="cob-services">
+                            <div class="cob-mini-card">
+                                <img src="./assets/It solutions.jpg" alt="Business Setup" />
+                                <div class="label">Business<br />Setup</div>
+                                <div class="meta"><span class="q">Questions <span
+                                            style="color:#ff7a1a;">🔥</span></span><span class="count">34</span></div>
+                            </div>
+                            <div class="cob-mini-card">
+                                <img src="./assets/Travel & Tours.jpg" alt="Travel & Tours" />
+                                <div class="label">Travel &amp;<br />Tours</div>
+                                <div class="meta"><span class="q">Questions <span
+                                            style="color:#ff7a1a;">🔥</span></span><span class="count">34</span></div>
+                            </div>
+                            <div class="cob-mini-card">
+                                <img src="./assets/It solutions (1).jpg" alt="IT Solutions" />
+                                <div class="label">It Solutions</div>
+                                <div class="meta"><span class="q">Questions <span
+                                            style="color:#ff7a1a;">🔥</span></span><span class="count">34</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COB Shop (slider-style rail) -->
+                    <div class="cob-shop-strip">
+                        <div class="cob-section-title">COB° Shop</div>
+                        <div class="cob-shop-rail">
+                            <div class="cob-shop-item">
+                                <img src="./assets/Global Visa.jpg" alt="Mystery Box" />
+                                <div class="cap">Mystery Box</div>
+                            </div>
+                            <div class="cob-shop-item">
+                                <img src="./assets/2.jpg" alt="Brands" />
+                                <div class="cap">Brands</div>
+                            </div>
+                            <div class="cob-shop-item">
+                                <img src="./assets/It solutions (1).jpg" alt="Fashion" />
+                                <div class="cap">Fashion</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="col-lg-3 col-xl-2">
+                <div class="cob-right">
+                    <!-- <div class="cob-sidecard">
+                <h6>Sponsored</h6>
+                <div class="img">
+                  <img src="https://storage.googleapis.com/a1aa/image/eFsQL3Ky7Ih-cpeReeEAc6c1VEzT2h1_nnqgHL1ATgM.jpg"
+                    alt="Sponsored" />
+                </div>
+                <div class="txt">Viral Dashboard<br />Lifetime For $7</div>
+                <a href="#">Visit Now</a>
+              </div> -->
+                    <div class="cob-sidecard">
+                        <h6>Sponsored</h6>
+                        <div id="sponsoredCarousel" class="carousel slide mt-3" data-bs-ride="carousel"
+                            data-bs-interval="3000">
+                            <div class="carousel-inner">
+                                <!-- First Ad -->
+                                <div class="carousel-item text-center active">
+                                    <img src="https://storage.googleapis.com/a1aa/image/eFsQL3Ky7Ih-cpeReeEAc6c1VEzT2h1_nnqgHL1ATgM.jpg"
+                                        class="rounded-4 w-100 image-spensered img-fluid" alt="Viral Dashboard Ad">
+                                    <p class="text-dark mt-2">Viral Dashboard Lifetime For $7</p>
+                                    <a href="https://viraldashboard.in/live" class="text-primary fw-medium">Visit
+                                        Now</a>
+                                </div>
+                                <!-- Second Ad -->
+                                <div class="carousel-item text-center">
+                                    <img src="https://storage.googleapis.com/a1aa/image/43JxRGYoiPjiAPx2zEF3XfQzE3Ea-xUzdyD34B9fRRE.jpg"
+                                        class="rounded-4 w-100 img-fluid image-spensered" alt="Tarzkar Official Ad">
+                                    <p class="text-dark mt-2">Tarzkar Official</p>
+                                    <a href="https://tarzkar.com" class="text-primary fw-medium">tarzkar.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cob-sidecard">
+                        <h6>Images</h6>
+                        <div id="sponsoredCarousel" class="carousel slide mt-3" data-bs-ride="carousel"
+                            data-bs-interval="3000">
+                            <div class="carousel-inner">
+                                <!-- First Ad -->
+                                <div class="carousel-item text-center carousel-item-next carousel-item-start">
+                                    <img src="https://storage.googleapis.com/a1aa/image/eFsQL3Ky7Ih-cpeReeEAc6c1VEzT2h1_nnqgHL1ATgM.jpg"
+                                        class="rounded-4 w-100 img-fluid image-spensered" alt="Viral Dashboard Ad">
+                                    <p class="text-dark mt-2">Viral Dashboard Lifetime For $7</p>
+                                    <a href="https://viraldashboard.in/live image-spensered"
+                                        class="text-primary fw-medium">Visit
+                                        Now</a>
+                                </div>
+                                <!-- Second Ad -->
+                                <div class="carousel-item text-center active carousel-item-start">
+                                    <img src="https://storage.googleapis.com/a1aa/image/43JxRGYoiPjiAPx2zEF3XfQzE3Ea-xUzdyD34B9fRRE.jpg"
+                                        class="rounded-4 w-100 img-fluid image-spensered" alt="Tarzkar Official Ad">
+                                    <p class="text-dark mt-2">Tarzkar Official</p>
+                                    <a href="https://tarzkar.com" class="text-primary fw-medium">tarzkar.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- =========================
+           MARKETPLACE SECTIONS
+           ========================= -->
+    <section class="cob-block">
+        <h3 class="cob-block-title">COB° Marketplace</h3>
+        <div class="cob-market-grid">
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/It solutions (1).jpg" alt="Business Setup" />
+                    <div class="cob-countdown" aria-label="Countdown timer">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Business Setup</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/Travel & Tours.jpg" alt="Travel & Tours" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Travel &amp; Tours</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/Global Visa.jpg" alt="Global Visa" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Global Visa</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/It solutions.jpg" alt="IT Solutions" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">It Solutions</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cob-block">
+        <h3 class="cob-block-title">From COB° Shop</h3>
+        <div class="cob-market-grid">
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/2.jpg" alt="Brands" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Brands</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/It solutions (1).jpg" alt="Fashion" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Fashion</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/Travel & Tours.jpg" alt="Health" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Health</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+
+            <div class="cob-nft">
+                <div class="thumb">
+                    <img src="./assets/Global Visa.jpg" alt="Perfume" />
+                    <div class="cob-countdown">
+                        <div class="cell"><b>00</b><small>D's</small></div>
+                        <div class="cell"><b>00</b><small>H's</small></div>
+                        <div class="cell"><b>00</b><small>Min's</small></div>
+                        <div class="cell"><b>00</b><small>Sec</small></div>
+                    </div>
+                </div>
+                <div class="name">Perfume</div>
+                <div class="bottom"><span class="price">0.244wETH</span><span class="like">♡ 322</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cob-viewall">
+        <button class="btn btn-primary">View All</button>
+    </div>
+
+    <!-- =========================
+           FOOTER + MESSENGER UI
+           ========================= -->
+    <footer class="cob-footer">
+        <div class="container-fluid">
+            <div class="row g-3 align-items-start">
+                <div class="col-lg-3">
+                    <div class="text-center">
+                        <img src="./assets/png-01 (1).png" alt="Logo" style="width:34%; height:auto;" />
+                        <div class="cob-earn mt-2">Earn-Save-Opportunities</div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="ft-title">ABOUT US</div>
+                        <p class="ft-muted mt-2 mb-2">
+                            We are committed to delivering high-quality services to our clients. Our goal is to build
+                            strong
+                            relationships based on trust and excellence.
+                        </p>
+                        <div class="ft-title" style="font-size:12px;">WE ACCEPT:</div>
+                        <div class="d-flex gap-2 mt-2 cob-pay justify-content-center justify-content-lg-start">
+                            <img src="./social-app/jazcash.webp" alt="JazzCash" />
+                            <img src="./social-app/easy-paisa.webp" alt="Easypaisa" />
+                            <img src="./social-app/visa.webp" alt="Visa" />
+                            <img src="./social-app/gpay.webp" alt="Google Pay" />
+                            <img src="./social-app/circle.webp" alt="Circle" />
+                            <img src="./social-app/appale-pay.webp" alt="Apple Pay" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-1 d-none d-lg-block">
+                    <div class="cob-hr-vert"></div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="ft-title mt-1">QUICK LINKS</div>
+                    <ul class="list-unstyled mt-2">
+                        <li class="mb-1"><a href="#">About CallofBiz.com</a></li>
+                        <li class="mb-1"><a href="#">Planet Of COB°</a></li>
+                        <li class="mb-1"><a href="#">Our Services</a></li>
+                        <li class="mb-1"><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="ft-title mt-1">RESOURCE</div>
+                    <ul class="list-unstyled mt-2">
+                        <li class="mb-1"><a href="#">Become a Member</a></li>
+                        <li class="mb-1"><a href="#">Become a Partner</a></li>
+                        <li class="mb-1"><a href="#">COB° Homework</a></li>
+                        <li class="mb-1"><a href="#">COB° Jobs &amp; Hiring</a></li>
+                        <li class="mb-1"><a href="#">COB° E&amp;I</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-1 d-none d-lg-block">
+                    <div class="cob-hr-vert"></div>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="text-center ft-title mb-2">COB° MESSENGER</div>
+                    <div class="cob-messenger-wrap">
+                        <div class="cob-chat">
+                            <div class="cob-bubble user">Hi there!</div>
+                            <div class="cob-bubble reply">Hello! How can I help you today?</div>
+                            <div class="cob-bubble user">Hi there!</div>
+                        </div>
+                        <div class="input-group mt-2 cob-send">
+                            <input type="text" class="form-control" placeholder="Type your message..."
+                                aria-label="Message input" />
+                            <button class="btn" type="button">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <p class="ft-muted mb-0">
+                    Copyright 2025-26 © <a href="#">Crea8web</a> All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- </div>
+  </div> -->
+</body>
+
+</html>
